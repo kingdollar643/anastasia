@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find Your Match</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; font-family: Arial, sans-serif; overflow: hidden; color: white; }
+
+        /* BACKGROUND IMAGE */
+        #bgContainer { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100vh; 
+            background: url('bg.jpg') no-repeat center center; 
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.8));
+            z-index: 0;
+        }
+
+        /* CTA BOX (DIKIPER CEPAT) */
+        .cta-box { 
+            position: fixed; 
+            bottom: 0; 
+            width: 100%; 
+            background: rgba(0,0,0,0.9); 
+            padding: 20px; 
+            text-align: center; 
+            transform: translateY(100%); 
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animasi lebih mantul */
+            z-index: 100;
+        }
+        .cta-box.show { transform: translateY(0); }
+        .title { font-size: 19px; margin-bottom: 12px; font-weight: bold; }
+
+        .btn-whatsapp { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+            width: 100%; 
+            padding: 15px; 
+            background: #25D366; 
+            color: white; 
+            border-radius: 10px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            text-decoration: none; 
+        }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float { 
+            position: fixed; 
+            bottom: 150px; 
+            right: 15px; 
+            width: 55px; 
+            height: 55px; 
+            background: #25D366; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 99; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+        }
+
+        /* FAKE CHAT */
+        #fakeChat { 
+            position: fixed; 
+            bottom: 130px; 
+            left: 12px; 
+            max-width: 80%; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 6px; 
+            z-index: 20; 
+        }
+        .bubble { 
+            background: rgba(255,255,255,0.25); 
+            padding: 10px 14px; 
+            border-radius: 15px; 
+            backdrop-filter: blur(8px); 
+            -webkit-backdrop-filter: blur(8px);
+            font-size: 14px; 
+            opacity: 0;
+            transform: translateY(5px);
+            animation: popUp 0.3s ease forwards;
+        }
+
+        @keyframes popUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="bgContainer"></div>
+    <div class="overlay"></div>
+
+    <a href="https://defaeid.trfsm.com/s/320ce5add180a?sub1=POWER_QONTAKS&track=POWER_QONTAKS&ext_click_id=POWER_QONTAKS" target="_blank" class="whatsapp-float">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="30">
+    </a>
+
+    <div id="fakeChat"></div>
+
+    <div class="cta-box" id="ctaBox">
+        <div class="title">🔥 Ready to Chat on WhatsApp?</div>
+        <a class="btn-whatsapp" href="https://defaeid.trfsm.com/s/320ce5add180a?sub1=POWER_QONTAKS&track=POWER_QONTAKS&ext_click_id=POWER_QONTAKS" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="22"> 
+            Start Chat Now
+        </a>
+    </div>
+
+    <script>
+        const chat = document.getElementById("fakeChat");
+        const messages = [
+            "Hey 👀 are you here?",
+            "I want to chat with you...",
+            "Can you message me on WhatsApp?"
+        ];
+
+        // Teks muncul sangat cepat (interval 0.5 detik - 1 detik)
+        setTimeout(() => { 
+            chat.innerHTML += `<div class="bubble">${messages[0]}</div>`; 
+        }, 500);
+
+        setTimeout(() => { 
+            chat.innerHTML += `<div class="bubble">${messages[1]}</div>`; 
+        }, 1200);
+
+        setTimeout(() => { 
+            chat.innerHTML += `<div class="bubble">${messages[2]}</div>`; 
+        }, 1900);
+
+        // Tombol bawah muncul di detik ke 1.5
+        setTimeout(() => { 
+            document.getElementById("ctaBox").classList.add("show"); 
+        }, 1500);
+    </script>
+
+</body>
+</html>
